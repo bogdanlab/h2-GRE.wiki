@@ -34,7 +34,7 @@ chunk_size=800
 python gre.py cut-ld --bfile=${bfile} --chunk-size=${chunk_size} --ld-dir=./ld
 ```
 
-## Computing the part of covariance matrix
+## 2. Computing the part of covariance matrix
 Now we compute covariance matrix for each part. You can compute the covariance matrix sequentially as follows:
 
 ```bash
@@ -50,7 +50,6 @@ done
 If you have a computing clustering, you can compute these in parallel which is way faster. We show how to do this in SGE-based(Sun Grid Engine)  clusters.  you can create a shell script `calc_ld.sh` first like the following:
 ```bash
 #$ -cwd
-#$ 
 #$ -j y
 #$ -o ./job_out
 
@@ -65,10 +64,10 @@ part_num=$(wc -l < ./out/part.info)
 qsub -t 1-${part_num} -l h_data=16G,h_rt=0:06:00 calc_ld.sh
 ```
 
-## Merging parts of the covariance matrix
-We merge the covariance matrix from each part into the complete one. First check if each task is completed. If some is not complete, check `./out/part.missing` and re-submit these.
+## 3. Merging parts of the covariance matrix
+We merge the covariance matrix from each part into the complete one. First, check if each task is completed. If some task is not complete, check `./out/part.missing` and re-submit these.
 
-For a 60k x 60k covariance, this step takes about 60G memory and 4 hours time. For a 10k x 10k covariance matrix, this step needs 6G memory and 1 hour time. Note that the memory and time complexity is independent of number of individuals.
+For a 60k x 60k covariance, this step takes about 60G memory and 4 hours time. For a 10k x 10k covariance matrix, this step needs 6G memory and 1 hour time. Note that the memory and time complexity is independent of the number of individuals.
 ```bash
 part_num=$(wc -l < ./out/part.info)
 if [ -e ./out/part.missing ]; then

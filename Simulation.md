@@ -1,0 +1,1 @@
+We also provide simulation code for simulating OLS sumstats with different genetic architecture.

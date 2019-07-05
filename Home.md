@@ -1,7 +1,8 @@
-Welcome to the h2-GRE wiki! We describe how to use h2-GRE to estimate heritability. h2-GRE works individual-level data where the number of individuals N is larger than M. It takes the inverse of Linkage Disequilibrium (LD) and the GWAS summary statistics as input and outputs the heritability. 
+Welcome to the h2-GRE wiki! In the following sections, we describe how to use h2-GRE to estimate total (genome-wide) SNP-heritability. In order for the desirable properties of the h2-GRE estimator to hold, h2-GRE requires individual-level genotype and phenotype data where the number of individuals (N) is larger than the number of genotyped SNPs per chromosome (m_k for the k-th chromosome). As a reference point, in our analyses of the UK Biobank genotyped SNPs (UK Biobank Axiom Array), chromosome 1 had about 45-55K SNPs depending on how we QC-ed the data.
 
-We describe how to 
-1. compute the inverse of LD
-2. How to apply GRE to the sumstats
+Estimating h2-GRE consists of 3 main steps:
+1. Check that N > m_k for all chromosomes and compute association statistics via OLS regression.
+2. Compute the inverse (or pseudoinverse) of the LD matrix for each chromosome.
+3. Compute h2-GRE.
 
-in this document. 
+Details on each step can be found in the following sections and in [Hou*, Burch*, et al. bioRxiv, 2019](https://www.biorxiv.org/content/10.1101/526855v2).

@@ -4,7 +4,7 @@ In order for the desirable properties of the h2-GRE estimator to hold, h2-GRE re
 
 Estimating h2-GRE consists of 3 main steps:
 1. Compute chromosome-wide LD.
-2. Compute the inverse (or pseudoinverse) of the LD matrix for each chromosome.
+2. Compute the inverse (or pseudoinverse) of each chromosome-wide LD matrix. 
 3. Perform GWAS (i.e. OLS regression) and compute h2-GRE.
 
 The second step (computing inverse LD) is the computational bottleneck; the other steps can be parallelized. Details on each step can be found in the following sections and in [Hou*, Burch*, et al. bioRxiv, 2019](https://www.biorxiv.org/content/10.1101/526855v2).
